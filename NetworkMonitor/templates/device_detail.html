@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ device.name }}</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Device: {{ device.name }}</h1>
+    <p>IP Address: {{ device.ip_address }}</p>
+    <p>OS: {{ device.os_type }}</p>
+    
+    <h2>Logs (JSON Format)</h2>
+    <pre id="json-logs"></pre>
+    
+    <form method="post" action="{% url 'fetch_logs' device.id %}">
+        {% csrf_token %}
+        <button type="submit">Fetch Logs</button>
+    </form>
+
+    <a href="{% url 'device_list' %}">Back to Device List</a>
+
+    <script>
+        $(document).ready(function(){
+            function fetchLogs() {
+                $.getJSON("{% url 'device_logs_json' device.id %}", function(data){
+                    $('#json-logs').text(JSON.stringify(data, null, 2));
+                });
+            }
+
+            // Fetch logs initially
+            fetchLogs();
+
+            // Optionally, refresh logs every 10 seconds
+            setInterval(fetchLogs, 10000);
+        });
+    </script>
+</body>
+</html>

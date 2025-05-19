@@ -1,0 +1,8 @@
+go get github.com/fsnotify/fsnotify
+go get github.com/google/gopacket
+go get github.com/shirou/gopsutil
+
+
+go mod tidy
+
+go build -o edr_client client.go

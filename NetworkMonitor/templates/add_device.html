@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Device</title>
+</head>
+<body>
+    <h1>Add a New Device</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Device</button>
+    </form>
+    <a href="{% url 'device_list' %}">Back to Device List</a>
+</body>
+</html>
